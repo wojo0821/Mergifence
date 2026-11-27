@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GrassGroundMat
+  m_Shader: {fileID: 4800000, guid: 044654673173fec4aae37dd7b08544f2, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: c8039859757c8a84f87b9c7a9f06173e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CloudSpeed: 0.22
+    - _CloudStrength: 0.13
+    - _MacroScale: 0.036
+    - _MicroScale: 1.75
+    - _MidScale: 0.125
+    - _TexScale: 0.2
+    - _VariationStrength: 0.88
+    - _VignetteRadius: 48
+    m_Colors:
+    - _ColorBase: {r: 0.5, g: 0.72, b: 0.28, a: 1}
+    - _ColorCool: {r: 0.34, g: 0.56, b: 0.22, a: 1}
+    - _ColorSoil: {r: 0.56, g: 0.58, b: 0.3, a: 1}
+    - _ColorWarm: {r: 0.68, g: 0.83, b: 0.34, a: 1}
+    - _HorizonColor: {r: 0.68, g: 0.84, b: 0.88, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

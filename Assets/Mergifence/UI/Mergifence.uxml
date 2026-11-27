@@ -1,0 +1,139 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Mergifence.uss" />
+
+    <ui:VisualElement name="root-shell" class="root-shell" picking-mode="Ignore">
+        <!-- ULTRA-MINIMAL TOP BAR -->
+        <ui:VisualElement name="top-hud" class="top-hud" picking-mode="Ignore">
+            <ui:VisualElement class="top-corner-group">
+                <ui:Label name="ai-status-pill" text="AI 로딩 중..." class="mini-pill ai-pill-init" />
+                <ui:Label name="hud-blue-summary" text="블루 0기 · 1000G" class="mini-pill mini-pill-blue" />
+            </ui:VisualElement>
+
+            <!-- Center Dark Rounded Pill: 대결 상대 + Start Battle -->
+            <ui:VisualElement name="opponent-pill" class="opponent-pill">
+                <ui:VisualElement class="opponent-top-row">
+                    <ui:Label name="opponent-title" text="대결 상대 · 구석기 문명 (호모 사피엔스 4기)" class="opponent-title" />
+                    <ui:Label name="hud-enemy-grade" text="F" class="grade-pill grade-f" />
+                </ui:VisualElement>
+                <ui:VisualElement name="combat-hp-row" class="combat-hp-row hidden">
+                    <ui:VisualElement class="hp-track">
+                        <ui:VisualElement name="hud-player-hp-fill" class="hp-fill hp-fill-blue" />
+                    </ui:VisualElement>
+                    <ui:Label name="combat-count-label" text="0 vs 4" class="combat-count-label" />
+                    <ui:VisualElement class="hp-track">
+                        <ui:VisualElement name="hud-enemy-hp-fill" class="hp-fill hp-fill-red" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="opponent-action-row">
+                    <ui:Label name="timer-value" text="01:30" class="timer-text" />
+                    <ui:Button name="btn-start-combat" text="전투 시작" class="pill-start-btn" />
+                    <ui:Button name="btn-speed-toggle" text="배속 1x" class="pill-speed-btn hidden" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="top-corner-group top-corner-right">
+                <ui:Button name="btn-clear-units" text="배치초기화" class="mini-btn" />
+                <ui:Button name="btn-clear-canvas" text="칩정리" class="mini-btn" />
+                <ui:Button name="btn-toggle-civ" text="문명" class="mini-btn" />
+                <ui:Button name="btn-reset-cam" text="시점" class="mini-btn" />
+                <ui:Button name="btn-mute" text="소리" class="mini-btn" />
+                <ui:Button name="btn-help" text="?" class="mini-btn" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- OPEN GREEN GRASS BATTLEFIELD (CRAFTING WORKSPACE: MARQUEE MULTI-SELECT + CTRL RED DELETE + RIGHT-CLICK MENU) -->
+        <ui:VisualElement name="arena-viewport" class="arena-viewport">
+            <ui:VisualElement name="arena-click-surface" class="arena-click-surface" />
+
+            <!-- Red Delete-Mode Frame Border (Visible while holding Ctrl) -->
+            <ui:VisualElement name="ctrl-delete-frame" class="ctrl-delete-frame hidden" picking-mode="Ignore">
+                <ui:Label text="삭제 모드 (Ctrl+클릭 / 드래그로 삭제)" class="ctrl-delete-banner" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <!-- On-Battlefield Infinite Craft Layer -->
+            <ui:VisualElement name="synthesis-canvas" class="battlefield-synth-layer" picking-mode="Ignore">
+                <ui:VisualElement name="synth-busy-badge" class="synth-busy-badge hidden" picking-mode="Ignore">
+                    <ui:Label name="synth-busy-text" text="AI 합성 중..." class="synth-busy-text" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Compact Toggleable Civilization & Combat Log Drawer -->
+            <ui:VisualElement name="civ-float-card" class="float-drawer float-drawer-right hidden">
+                <ui:VisualElement class="drawer-header">
+                    <ui:Label text="문명 진행 &amp; 전투 기록" class="drawer-title" />
+                    <ui:Button name="btn-close-civ" text="x" class="chip-close-btn" />
+                </ui:VisualElement>
+                <ui:ScrollView name="civ-roadmap" class="civ-roadmap" />
+                <ui:ScrollView name="combat-log" class="combat-log" />
+            </ui:VisualElement>
+
+            <!-- Floating 3D Damage Popups -->
+            <ui:VisualElement name="floating-popups" class="floating-popups" picking-mode="Ignore" />
+
+            <!-- Centered Battle Result Card -->
+            <ui:VisualElement name="battle-result-card" class="battle-result-card hidden">
+                <ui:Label name="result-title" text="구석기 문명 정복!" class="result-title" />
+                <ui:Label name="result-sub" text="다음 문명: 청동기 문명 (수메르 문명)" class="result-sub" />
+                <ui:VisualElement class="result-actions">
+                    <ui:Button name="btn-next-wave" text="다음 문명" class="btn-primary" />
+                    <ui:Button name="btn-restart-game" text="새 게임" class="btn-danger hidden" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- BOTTOM DOCK: CENTERED 5-TABS (1~5) + RESIZABLE INVENTORY -->
+        <ui:VisualElement name="bottom-dock" class="bottom-dock" picking-mode="Ignore">
+            <ui:VisualElement class="bottom-header-bar" picking-mode="Ignore">
+                <ui:Label name="status-message" text="전장 위 드래그: 칩 다중 선택 후 우클릭 · Ctrl+클릭/드래그: 빨간 삭제 · 1~5키 탭 이동" class="status-hint" />
+
+                <ui:VisualElement class="inv-tabs-center">
+                    <ui:Button name="tab-all" text="1 전체" class="inv-tab inv-tab-active" />
+                    <ui:Button name="tab-creatures" text="2 생명체" class="inv-tab" />
+                    <ui:Button name="tab-items" text="3 아이템" class="inv-tab" />
+                    <ui:Button name="tab-weapons" text="4 무기" class="inv-tab" />
+                    <ui:Button name="tab-armors" text="5 갑옷" class="inv-tab" />
+                </ui:VisualElement>
+
+                <ui:Label name="selection-badge" text="" class="selection-badge hidden" />
+            </ui:VisualElement>
+
+            <!-- Resizable Olive-Dark Translucent Inventory Panel -->
+            <ui:VisualElement name="inventory-strip-shell" class="inventory-strip-shell">
+                <ui:VisualElement name="inventory-resize-handle" class="inventory-resize-handle">
+                    <ui:VisualElement class="resize-grip-bar" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:ScrollView name="inventory-strip" mode="Vertical" class="inventory-strip" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- GLOBAL OVERLAYS: MARQUEE SELECTION BOX + RED CTRL CURSOR + DRAG GHOST -->
+        <ui:VisualElement name="drag-ghost-layer" class="drag-ghost-layer" picking-mode="Ignore">
+            <ui:VisualElement name="marquee-box" class="marquee-box hidden" picking-mode="Ignore" />
+            <ui:VisualElement name="ctrl-cursor-ring" class="ctrl-cursor-ring hidden" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- UNIFIED DARK-OLIVE WINDOWS STYLE RIGHT-CLICK CONTEXT MENU -->
+        <ui:VisualElement name="context-menu-backdrop" class="context-menu-backdrop hidden">
+            <ui:VisualElement name="inv-context-menu" class="win-context-menu">
+                <ui:Label name="ctx-header" text="선택된 칩: 1개" class="win-ctx-header" />
+                <ui:VisualElement class="win-ctx-separator" />
+                <ui:Button name="ctx-btn-creatureize" text="생명체화" class="win-ctx-item" />
+                <ui:Button name="ctx-btn-weaponize" text="무기화" class="win-ctx-item" />
+                <ui:Button name="ctx-btn-armorize" text="갑옷화" class="win-ctx-item" />
+                <ui:VisualElement class="win-ctx-separator" />
+                <ui:Button name="ctx-btn-delete" text="삭제" class="win-ctx-item win-ctx-item-danger" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- SIMPLE HELP OVERLAY -->
+        <ui:VisualElement name="help-overlay" class="overlay-backdrop hidden">
+            <ui:VisualElement class="help-modal">
+                <ui:VisualElement class="help-header">
+                    <ui:Label text="조작 안내" class="help-title" />
+                    <ui:Button name="btn-close-help" text="닫기" class="btn-dark" />
+                </ui:VisualElement>
+                <ui:Label class="help-body" text="1. 카메라 이동: 마우스 휠 버튼(중클릭) 드래그로 카메라 이동, 휠 스크롤로 줌 인/아웃.&#10;2. 인벤토리 탭 &amp; 크기 조절: 숫자키 1~5(전체/생명체/아이템/무기/갑옷)로 탭 이동, 인벤토리 상단 바를 드래그해 크기 조절.&#10;3. 전장(제작칸) 다중 선택 &amp; 우클릭 메뉴: 하단 아이템을 전장 위로 꺼낸 뒤, 전장에서 좌클릭 드래그로 칩을 여러 개 선택하고 우클릭하세요!&#10;   - 1~3개 선택: 생명체화 가능 (3개 초과 시 회색 비활성화)&#10;   - 1개 선택: 무기화 / 갑옷화 가능 (1개 초과 시 회색 비활성화)&#10;4. Ctrl 빨간 삭제 모드: Ctrl을 누르고 있으면 테두리와 커서가 빨간색으로 바뀝니다. Ctrl+좌클릭 또는 Ctrl+드래그로 칩이나 배치 유닛을 한 번에 삭제하세요!&#10;5. 생명체 배치: 생명체 탭에서 유닛을 선택하고 왼쪽 파란 설치 구역을 좌클릭해 직접 배치하세요." />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
